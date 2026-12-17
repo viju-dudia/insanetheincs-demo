@@ -113,5 +113,5 @@ function trends() {
   return `<section class=row><h2>Last 8 weeks</h2><small>${delta > 0 ? "+" : ""}${delta} vs last week</small></section>
  <article><div class="line wrap">${["Sets", "Days", "Load (kg)", "Hold (s)"].map((t) => btn(t, "measure='" + t + "';render()", measure === t ? "on" : "")).join("")}</div>
  <div class=chart>${weeks.map((w) => `<div>${w[measure]}<div style="height:${Math.max(2, (105 * w[measure]) / max)}px"></div>${w.label}</div>`).join("")}</div>
- <small>Week starting Monday · ${measure === "Load (kg)" ? "Weight × repetitions, excluding holds" : "Current week in orange"}</small></article>`;
+ <small>Week starting Monday · ${measure === "Load (kg)" ? "Weight × repetitions, excluding holds" : "Current week in light grey"}</small></article>`;
 }

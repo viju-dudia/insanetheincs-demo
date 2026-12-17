@@ -204,7 +204,7 @@ function results(q) {
         (category === "All" || category === e.category) &&
         (e.name + " " + e.muscles).toLowerCase().includes(q.toLowerCase())
           ? btn(
-              `<small class=orange>${e.category} · ${e.difficulty}</small><h3>${e.name}</h3><small>${e.muscles}</small><div class="row entry">${e.prescription}${icon("arrow-up-right")}</div>`,
+              `<small class=accent>${e.category} · ${e.difficulty}</small><h3>${e.name}</h3><small>${e.muscles}</small><div class="row entry">${e.prescription}${icon("arrow-up-right")}</div>`,
               "detail(" + i + ")",
               "skill panel",
             )
@@ -221,7 +221,7 @@ function detail(i) {
   let e = lib[i];
   show(
     topBar(e.name) +
-      `<p class=orange>${e.prescription}</p><ul>${e.cues.map((c) => "<li>" + c + "</li>").join("")}</ul>` +
+      `<p class=accent>${e.prescription}</p><ul>${e.cues.map((c) => "<li>" + c + "</li>").join("")}</ul>` +
       btn("Start exercise", "start([" + i + "])", "primary"),
   );
 }
@@ -318,7 +318,7 @@ function session() {
   if (prev?.name !== e.name) prev = null;
   show(
     topBar(e.name) +
-      `<p class=orange>Set ${a.sets.length + 1} of ${a.queue.length} · ${target ? target.target + (e.type === "hold" ? " sec" : " reps") : e.prescription}</p><details class=entry><summary>Form cues</summary>${e.cues.map((c) => "<p>" + c + "</p>").join("")}</details><form onsubmit="event.preventDefault();completeSet()"><div class="line wrap">${field(e.type === "hold" ? "Seconds" : "Reps", "amount", target?.target ?? prev?.value ?? e.defaultRepsOrSec) + field("Weight (kg)", "kg", target?.load ?? prev?.kg ?? e.defaultWeightKg, 0, 999, 0.01)}</div><button class=primary>Complete set</button></form>` +
+      `<p class=accent>Set ${a.sets.length + 1} of ${a.queue.length} · ${target ? target.target + (e.type === "hold" ? " sec" : " reps") : e.prescription}</p><details class=entry><summary>Form cues</summary>${e.cues.map((c) => "<p>" + c + "</p>").join("")}</details><form onsubmit="event.preventDefault();completeSet()"><div class="line wrap">${field(e.type === "hold" ? "Seconds" : "Reps", "amount", target?.target ?? prev?.value ?? e.defaultRepsOrSec) + field("Weight (kg)", "kg", target?.load ?? prev?.kg ?? e.defaultWeightKg, 0, 999, 0.01)}</div><button class=primary>Complete set</button></form>` +
       (a.sets.length ? btn("Finish early", "finish()", "full") : "") +
       btn("Discard session", "discard()", "link full"),
   );

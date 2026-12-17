@@ -1,4 +1,4 @@
-const cacheName = "insani-app-2.0";
+const cacheName = "insani-app-2.1";
 const files = [
   "./",
   "index.html",

@@ -30,7 +30,7 @@ function persist() {
 }
 function account() {
   if (!db)
-    return "<small>Guest mode · Saved in this browser. Cloud sign-in is not configured.</small>";
+    return "<small>Your training data is saved locally in this browser.</small>";
   if (owner)
     return `<p id=panelSync>${esc(notice)}</p><div class="line wrap">${btn("Sync now", "syncNow()")}${btn("Sign out", "logout()")}</div>${conflict ? btn("Review conflict", "resolveSync()", "full") : ""}`;
   return (
